@@ -37,3 +37,9 @@ Planned next:
 - Custom alarm sounds
 - Import and export
 - Tray mode
+
+## License
+
+CS Pomodoro is source-available under the PolyForm Noncommercial License 1.0.0.
+
+You may use, study, modify, and share this project for noncommercial purposes. Commercial use, resale, paid redistribution, or using this project in a commercial product or service requires written permission from the author.

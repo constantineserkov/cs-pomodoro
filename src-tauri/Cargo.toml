@@ -3,6 +3,7 @@ name = "cs-pomodoro"
 version = "0.2.1"
 description = "A lightweight futuristic Pomodoro desktop app."
 authors = ["CS Pomodoro"]
+license = "PolyForm-Noncommercial-1.0.0"
 edition = "2021"
 
 [lib]

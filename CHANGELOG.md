@@ -4,6 +4,7 @@
 
 - Fixed Windows release builds opening an unwanted terminal window on launch.
 - Rebuilt the Windows setup executable and MSI with the release GUI subsystem fix.
+- Added PolyForm Noncommercial 1.0.0 license metadata and project notices.
 
 ## v0.2.0
 

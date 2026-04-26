@@ -18,6 +18,10 @@ Linux users can use the AppImage for a portable app or the DEB package on Debian
 
 Windows may show a SmartScreen warning and Linux package managers may show trust warnings until the app is code-signed. This build is unsigned.
 
+## License
+
+CS Pomodoro is source-available under the PolyForm Noncommercial License 1.0.0. Commercial use, resale, paid redistribution, or use in a commercial product or service requires written permission from the author.
+
 ## Known Limitations
 
 - Projects are visible as a Stage 2 area but are not fully implemented yet.
