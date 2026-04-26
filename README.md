@@ -37,7 +37,3 @@ Planned next:
 - Custom alarm sounds
 - Import and export
 - Tray mode
-
-## Development
-
-Developer setup and release commands are in [DEVELOPMENT.md](./DEVELOPMENT.md).
