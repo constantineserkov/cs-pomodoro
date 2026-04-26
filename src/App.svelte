@@ -1,13 +1,23 @@
 <script lang="ts">
+  import { openUrl } from "@tauri-apps/plugin-opener";
+  import { onMount } from "svelte";
   import TimerScene from "./lib/TimerScene.svelte";
   import { previewAlarm } from "./lib/audio";
-  import { formatClock, formatHours, phaseLabel } from "./lib/format";
+  import { formatClock, formatHours } from "./lib/format";
   import { settings, stats, timer, timerActions } from "./lib/timerStore";
   import type { AppSettings, TimerPhase } from "./lib/types";
 
   let activeScreen: "timer" | "projects" | "stats" | "settings" = "timer";
+  let uiScale = 1;
+  const projectUrl = "https://github.com/constantineserkov/cs-pomodoro";
 
   $: canStart = $timer.status === "idle" || $timer.status === "paused";
+
+  onMount(() => {
+    uiScale = readScale();
+    window.addEventListener("keydown", handleKeydown);
+    return () => window.removeEventListener("keydown", handleKeydown);
+  });
 
   function updateSettings(mutator: (next: AppSettings) => void) {
     const next = structuredClone($settings);
@@ -18,26 +28,73 @@
   function setPhase(phase: TimerPhase) {
     timerActions.setPhase(phase);
   }
+
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.key === "Escape" && activeScreen !== "timer") {
+      event.preventDefault();
+      activeScreen = "timer";
+      return;
+    }
+
+    if (!(event.ctrlKey || event.metaKey)) return;
+    if (event.key === "+" || event.key === "=") {
+      event.preventDefault();
+      setUiScale(uiScale + 0.05);
+    } else if (event.key === "-" || event.key === "_") {
+      event.preventDefault();
+      setUiScale(uiScale - 0.05);
+    } else if (event.key === "0") {
+      event.preventDefault();
+      setUiScale(1);
+    }
+  }
+
+  function setUiScale(value: number) {
+    uiScale = Math.min(1.25, Math.max(0.8, Number(value.toFixed(2))));
+    localStorage.setItem("cs-pomodoro.ui-scale.v1", String(uiScale));
+  }
+
+  function readScale() {
+    const saved = Number(localStorage.getItem("cs-pomodoro.ui-scale.v1"));
+    return Number.isFinite(saved) && saved > 0 ? Math.min(1.25, Math.max(0.8, saved)) : 1;
+  }
+
+  async function openProjectLink(event: MouseEvent) {
+    event.preventDefault();
+    try {
+      await openUrl(projectUrl);
+    } catch {
+      window.open(projectUrl, "_blank", "noopener,noreferrer");
+    }
+  }
+
+  function clearHistoryWithWarning() {
+    if (window.confirm("Clear all saved session history? This cannot be undone.")) {
+      timerActions.clearHistory();
+    }
+  }
 </script>
 
-<main class="app-shell theme-cosmic">
+<main class="app-shell theme-cosmic" style={`--ui-scale: ${uiScale}`}>
   <TimerScene
     progress={$timer.progress}
     phase={$timer.phase}
     status={$timer.status}
+    visualMode={$settings.visual.visualMode}
     animationIntensity={$settings.visual.animationIntensity}
     particleIntensity={$settings.visual.particleIntensity}
-    reduceMotion={$settings.visual.reduceMotion}
     burstKey={$timer.burstKey}
   />
 
   <div class="aurora"></div>
+  {#if activeScreen !== "timer"}
+    <button class="background-return" aria-label="Return to timer" on:click={() => (activeScreen = "timer")}></button>
+  {/if}
 
   <section class="cockpit">
     <header class="topbar">
       <div>
-        <p class="eyebrow">CS Pomodoro</p>
-        <h1>Pomodoro Core</h1>
+        <a class="brand-link eyebrow" href={projectUrl} target="_blank" rel="noreferrer" on:click={openProjectLink}>CS Pomodoro</a>
       </div>
       <nav aria-label="Screens">
         <button class:active={activeScreen === "timer"} on:click={() => (activeScreen = "timer")}>Timer</button>
@@ -77,7 +134,6 @@
         </aside>
 
         <div class="timer-core">
-          <div class="phase-pill">{$timer.status === "paused" ? "Paused" : phaseLabel($timer.phase)}</div>
           <div class="timer-readout" aria-live="polite">{formatClock($timer.remainingMs)}</div>
           <div class="progress-track" aria-label="Timer progress">
             <span style={`width: ${Math.round($timer.progress * 100)}%`}></span>
@@ -89,7 +145,6 @@
               <button class="primary-control" on:click={timerActions.pause}>Pause</button>
             {/if}
             <button on:click={timerActions.reset}>Reset</button>
-            <button on:click={timerActions.stop}>Stop</button>
             <button on:click={timerActions.skip}>Skip</button>
           </div>
         </div>
@@ -189,6 +244,13 @@
             </select>
           </label>
           <label>
+            <span>Visual mode</span>
+            <select value={$settings.visual.visualMode} on:change={(event) => updateSettings((next) => (next.visual.visualMode = event.currentTarget.value as AppSettings["visual"]["visualMode"]))}>
+              <option value="optimized">Optimized</option>
+              <option value="animated">Animated</option>
+            </select>
+          </label>
+          <label>
             <span>Animation intensity</span>
             <select value={$settings.visual.animationIntensity} on:change={(event) => updateSettings((next) => (next.visual.animationIntensity = event.currentTarget.value as AppSettings["visual"]["animationIntensity"]))}>
               <option value="low">Low</option>
@@ -203,10 +265,6 @@
               <option value="medium">Medium</option>
               <option value="high">High</option>
             </select>
-          </label>
-          <label class="toggle-row">
-            <span>Reduce motion</span>
-            <input type="checkbox" checked={$settings.visual.reduceMotion} on:change={(event) => updateSettings((next) => (next.visual.reduceMotion = event.currentTarget.checked))} />
           </label>
         </div>
 
@@ -226,7 +284,7 @@
           </label>
           <div class="control-row compact">
             <button on:click={() => previewAlarm($settings.audio.volume)}>Preview</button>
-            <button on:click={timerActions.clearHistory}>Clear History</button>
+            <button on:click={clearHistoryWithWarning}>Clear History</button>
           </div>
         </div>
       </section>

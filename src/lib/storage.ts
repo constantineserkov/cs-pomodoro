@@ -13,9 +13,9 @@ export const defaultSettings: AppSettings = {
   },
   visual: {
     theme: "cosmic",
+    visualMode: "animated",
     animationIntensity: "medium",
-    particleIntensity: "medium",
-    reduceMotion: false
+    particleIntensity: "medium"
   },
   audio: {
     enabled: true,

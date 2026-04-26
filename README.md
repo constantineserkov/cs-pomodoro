@@ -6,27 +6,28 @@ CS Pomodoro is a lightweight desktop focus timer with a cinematic 3D cockpit int
 
 ## Download
 
-Download the latest Windows installer from the GitHub Releases page.
+Download the latest installer from the GitHub Releases page.
 
-Choose the installer asset, run it, and launch **CS Pomodoro** from the Start menu. No command line is required.
+Windows users can choose the setup executable or MSI and launch **CS Pomodoro** from the Start menu. Linux users can choose the AppImage or DEB package. No command line is required for normal use.
 
 ## Highlights
 
-- Futuristic 3D timer core with a responsive particle field
+- Futuristic 3D particle planet with animated ring particles
 - Accurate Pomodoro, short break, and long break timer
-- Start, pause, resume, stop, reset, and skip controls
+- Start, pause, resume, reset, and skip controls
 - Configurable focus and break durations
 - Auto-start next phase option
 - Cosmic visual theme
-- Animation intensity, particle intensity, and reduce motion settings
+- Optimized and animated visual modes
+- Animation intensity, particle intensity, and optimized mode
 - Built-in alarm sound with preview, volume, and optional ticking
 - Local settings and session history
 - Daily, weekly, and monthly focus summaries
-- Windows desktop packaging with Tauri
+- Windows and Linux desktop packaging with Tauri
 
 ## Status
 
-This is the first public build. It includes the core timer, Cosmic theme, audio, local persistence, and basic statistics.
+The current build includes the core timer, Cosmic theme, audio, local persistence, basic statistics, and the refined particle-core visual system.
 
 Planned next:
 

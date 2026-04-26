@@ -3,6 +3,7 @@ export type TimerStatus = "idle" | "running" | "paused";
 export type SessionStatus = "completed" | "skipped" | "interrupted";
 export type Intensity = "low" | "medium" | "high";
 export type ThemeName = "cosmic" | "light_gold";
+export type VisualMode = "optimized" | "animated";
 
 export interface TimerSettings {
   focusMinutes: number;
@@ -14,9 +15,9 @@ export interface TimerSettings {
 
 export interface VisualSettings {
   theme: ThemeName;
+  visualMode: VisualMode;
   animationIntensity: Intensity;
   particleIntensity: Intensity;
-  reduceMotion: boolean;
 }
 
 export interface AudioSettings {

@@ -1,6 +1,6 @@
 {
   "name": "cs-pomodoro",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "A lightweight futuristic Pomodoro desktop app built with Tauri, Svelte, and Three.js.",
@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@tauri-apps/api": "^2.2.0",
+    "@tauri-apps/plugin-opener": "^2.2.0",
     "svelte": "^5.17.3",
     "three": "^0.172.0"
   },

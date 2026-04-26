@@ -1,4 +1,5 @@
 :root {
+  --ui-scale: 1;
   color: #f7f3ff;
   background: #070713;
   font-family:
@@ -20,6 +21,8 @@ body,
   height: 100%;
   margin: 0;
   overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 button,
@@ -30,11 +33,14 @@ select {
 
 button {
   color: #f9f6ff;
-  background: rgba(255, 255, 255, 0.075);
-  border: 1px solid rgba(208, 196, 255, 0.24);
+  background:
+    linear-gradient(145deg, rgba(159, 111, 255, 0.22), rgba(76, 52, 132, 0.12)),
+    rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(219, 207, 255, 0.26);
   border-radius: 8px;
-  padding: 0.72rem 0.95rem;
+  padding: calc(0.72rem * var(--ui-scale)) calc(0.95rem * var(--ui-scale));
   cursor: pointer;
+  backdrop-filter: blur(18px) saturate(1.35);
   transition:
     transform 160ms ease,
     border-color 160ms ease,
@@ -56,8 +62,13 @@ button:disabled {
 
 button.active {
   border-color: rgba(169, 112, 255, 0.88);
-  background: rgba(118, 62, 255, 0.28);
-  box-shadow: inset 0 0 18px rgba(137, 83, 255, 0.24);
+  background:
+    linear-gradient(145deg, rgba(126, 75, 255, 0.44), rgba(74, 52, 151, 0.28)),
+    rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -18px 36px rgba(62, 35, 130, 0.22),
+    0 0 30px rgba(126, 75, 255, 0.22);
 }
 
 canvas {
@@ -65,6 +76,11 @@ canvas {
   inset: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
+}
+
+canvas.effect-disabled {
+  display: none;
 }
 
 .app-shell {
@@ -74,9 +90,10 @@ canvas {
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 45%, rgba(89, 45, 195, 0.18), transparent 34rem),
-    radial-gradient(circle at 18% 18%, rgba(35, 119, 255, 0.14), transparent 24rem),
-    linear-gradient(135deg, #04050b 0%, #080715 50%, #03030a 100%);
+    radial-gradient(circle at 50% 42%, rgba(188, 175, 149, 0.12), transparent 30rem),
+    radial-gradient(circle at 20% 16%, rgba(116, 93, 205, 0.16), transparent 25rem),
+    radial-gradient(circle at 78% 72%, rgba(88, 145, 150, 0.13), transparent 26rem),
+    linear-gradient(135deg, #040509 0%, #090914 46%, #030407 100%);
 }
 
 .aurora {
@@ -84,9 +101,41 @@ canvas {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(120deg, transparent 10%, rgba(123, 44, 255, 0.08), transparent 45%),
-    linear-gradient(290deg, transparent 35%, rgba(99, 215, 255, 0.06), transparent 72%);
+    linear-gradient(120deg, transparent 10%, rgba(154, 115, 255, 0.1), transparent 45%),
+    linear-gradient(290deg, transparent 35%, rgba(181, 218, 200, 0.08), transparent 72%);
   mix-blend-mode: screen;
+}
+
+button.background-return {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  cursor: pointer;
+  touch-action: pan-y;
+  transition: none;
+  transform: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button.background-return:hover:not(:disabled),
+button.background-return:focus,
+button.background-return:active,
+button.background-return:focus-visible {
+  transform: none;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  backdrop-filter: none;
 }
 
 .cockpit {
@@ -98,6 +147,14 @@ canvas {
   height: 100%;
   margin: 0 auto;
   padding: 1.25rem;
+  pointer-events: none;
+}
+
+.topbar,
+.timer-layout,
+.screen-panel,
+.settings-panel {
+  pointer-events: auto;
 }
 
 .topbar {
@@ -105,6 +162,19 @@ canvas {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.brand-link {
+  display: inline-flex;
+  width: fit-content;
+  color: rgba(223, 217, 255, 0.78);
+  text-decoration: none;
+}
+
+.brand-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 0.18rem;
 }
 
 .eyebrow,
@@ -136,17 +206,17 @@ h2 {
 nav {
   display: flex;
   gap: 0.45rem;
-  padding: 0.28rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  background: rgba(6, 7, 20, 0.42);
-  backdrop-filter: blur(18px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
 }
 
 nav button {
-  min-width: 5.4rem;
-  padding: 0.58rem 0.78rem;
-  border-color: transparent;
+  min-width: calc(5.4rem * var(--ui-scale));
+  padding: calc(0.58rem * var(--ui-scale)) calc(0.78rem * var(--ui-scale));
 }
 
 .timer-layout {
@@ -158,6 +228,7 @@ nav button {
 }
 
 .timer-core {
+  --timer-size: clamp(4.6rem, calc(11vw * var(--ui-scale)), 11rem);
   display: grid;
   justify-items: center;
   align-content: center;
@@ -165,19 +236,9 @@ nav button {
   text-align: center;
 }
 
-.phase-pill {
-  border: 1px solid rgba(200, 179, 255, 0.34);
-  border-radius: 999px;
-  padding: 0.58rem 1.2rem;
-  color: rgba(249, 245, 255, 0.85);
-  background: rgba(8, 9, 24, 0.58);
-  box-shadow: 0 0 30px rgba(102, 56, 255, 0.22);
-}
-
 .timer-readout {
-  margin-top: 1.2rem;
   color: #fff;
-  font-size: clamp(4.6rem, 11vw, 11rem);
+  font-size: var(--timer-size);
   font-weight: 720;
   line-height: 0.92;
   text-shadow:
@@ -187,9 +248,9 @@ nav button {
 }
 
 .progress-track {
-  width: min(30rem, 76vw);
-  height: 0.42rem;
-  margin-top: 1.2rem;
+  width: min(calc(var(--timer-size) * 3.2), 76vw);
+  height: max(0.34rem, calc(var(--timer-size) * 0.04));
+  margin-top: calc(var(--timer-size) * 0.11);
   overflow: hidden;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.12);
@@ -208,8 +269,8 @@ nav button {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.65rem;
-  margin-top: 1.25rem;
+  gap: calc(0.65rem * var(--ui-scale));
+  margin-top: calc(var(--timer-size) * 0.13);
 }
 
 .control-row.compact {
@@ -217,7 +278,7 @@ nav button {
 }
 
 .primary-control {
-  min-width: 7.5rem;
+  min-width: calc(7.5rem * var(--ui-scale));
   color: #ffffff;
   border-color: rgba(184, 142, 255, 0.82);
   background: linear-gradient(135deg, rgba(95, 45, 255, 0.84), rgba(170, 96, 255, 0.7));
@@ -228,13 +289,16 @@ nav button {
 .screen-panel,
 .settings-group,
 .stat-tile {
-  border: 1px solid rgba(213, 205, 255, 0.14);
+  border: 1px solid rgba(230, 224, 255, 0.18);
   border-radius: 8px;
-  background: rgba(8, 9, 23, 0.56);
+  background:
+    linear-gradient(145deg, rgba(118, 83, 205, 0.16), rgba(180, 209, 192, 0.07)),
+    rgba(8, 9, 21, 0.54);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 18px 60px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(20px);
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -24px 52px rgba(80, 54, 148, 0.16),
+    0 18px 60px rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(26px) saturate(1.45);
 }
 
 .side-panel {
@@ -333,12 +397,16 @@ label {
 
 input,
 select {
+  user-select: auto;
+  -webkit-user-select: auto;
   width: 100%;
   min-height: 2.4rem;
   color: #fff;
-  border: 1px solid rgba(214, 202, 255, 0.22);
+  border: 1px solid rgba(225, 216, 255, 0.24);
   border-radius: 8px;
-  background: rgba(3, 4, 13, 0.65);
+  background:
+    linear-gradient(145deg, rgba(139, 102, 220, 0.12), rgba(172, 210, 198, 0.06)),
+    rgba(3, 4, 13, 0.6);
   padding: 0.4rem 0.62rem;
   outline: none;
 }
@@ -359,17 +427,17 @@ input[type="range"] {
   align-items: center;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1120px) {
   html,
   body,
   #app {
-    height: auto;
+    height: 100%;
     min-height: 100%;
-    overflow-x: hidden;
+    overflow: hidden;
   }
 
   .app-shell {
-    height: auto;
+    height: 100vh;
     min-height: 100vh;
     overflow-x: hidden;
     overflow-y: auto;
@@ -410,19 +478,16 @@ input[type="range"] {
   }
 
   .timer-core {
+    --timer-size: clamp(3.4rem, calc(18vw * var(--ui-scale)), 6rem);
     order: -1;
     min-height: 24rem;
     width: 100%;
   }
 
-  .timer-readout {
-    font-size: clamp(3.4rem, 18vw, 6rem);
-  }
-
   .control-row:not(.compact) {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: min(100%, 20rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(100%, 22rem);
   }
 
   .control-row:not(.compact) button {
@@ -431,6 +496,28 @@ input[type="range"] {
 
   .side-panel {
     width: 100%;
+  }
+}
+
+@media (max-width: 980px) {
+  .topbar,
+  .settings-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  nav {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  nav button {
+    min-width: 0;
+    flex: 1 0 5.2rem;
   }
 
   .stats-grid {
