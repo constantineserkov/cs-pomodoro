@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.1
+
+- Fixed Windows release builds opening an unwanted terminal window on launch.
+- Rebuilt the Windows setup executable and MSI with the release GUI subsystem fix.
+
 ## v0.2.0
 
 - Rebuilt the 3D timer core as a particle planet with animated particle rings.
